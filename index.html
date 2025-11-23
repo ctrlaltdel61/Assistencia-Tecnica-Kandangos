@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema de agendamento de visitas técnicas e cadastro de clientes. Gerencie seus agendamentos e clientes de forma eficiente.">
+    <meta name="keywords" content="agendamento, visitas técnicas, cadastro de clientes, sistema de gestão">
+    <meta name="author" content="Sistema de Agendamento">
+    <title>Agendamento de Visitas Técnicas | Sistema de Gestão</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+</head>
+<body>
+    <!-- Header / Navigation -->
+    <header class="header" id="header">
+        <nav class="nav" role="navigation" aria-label="Navegação principal">
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>Assistencia Técnica Kandangos</h1>
+                </div>
+                <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" class="nav-link">Início</a></li>
+                    <li><a href="#sobre" class="nav-link">Sobre</a></li>
+                    <li><a href="#agendamentos" class="nav-link">Agendamentos</a></li>
+                    <li><a href="#clientes" class="nav-link">Clientes</a></li>
+                    <li><a href="#servicos" class="nav-link">Serviços</a></li>
+                    <li><a href="#galeria" class="nav-link">Galeria</a></li>
+                    <li><a href="#multimidia" class="nav-link">Multimídia</a></li>
+                    <li><a href="#contato" class="nav-link">Contato</a></li>
+                </ul>
+                <button class="theme-toggle" aria-label="Alternar tema" id="themeToggle">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Landing Page / Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2 class="hero-title">Sistema de Agendamento de Visitas Técnicas</h2>
+            <p class="hero-subtitle">Gerencie seus agendamentos e clientes de forma eficiente e profissional</p>
+            <div class="hero-buttons">
+                <a href="#agendamentos" class="btn btn-primary">Novo Agendamento</a>
+                <a href="#clientes" class="btn btn-secondary">Cadastrar Cliente</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692" alt="Profissional realizando visita técnica em equipamento industrial" loading="lazy">
+        </div>
+    </section>
+
+    <!-- Sobre Section -->
+    <section class="sobre" id="sobre">
+        <div class="container">
+            <h2 class="section-title">Sobre o Sistema</h2>
+            <div class="sobre-content">
+                <div class="sobre-text">
+                    <p>Nosso sistema de agendamento de visitas técnicas foi desenvolvido para facilitar a gestão de atendimentos técnicos e o cadastro de clientes. Com uma interface intuitiva e responsiva, você pode organizar seus agendamentos de forma eficiente.</p>
+                    <p>O sistema oferece recursos avançados como busca inteligente, favoritos para clientes frequentes, validação de formulários e armazenamento local de dados para acesso rápido e offline.</p>
+                </div>
+                <div class="sobre-features">
+                    <div class="feature-card">
+                        <div class="feature-icon">📅</div>
+                        <h3>Agendamento Rápido</h3>
+                        <p>Agende visitas técnicas de forma simples e organizada</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👥</div>
+                        <h3>Gestão de Clientes</h3>
+                        <p>Cadastre e gerencie informações dos seus clientes</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔍</div>
+                        <h3>Busca Inteligente</h3>
+                        <p>Encontre agendamentos e clientes rapidamente</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⭐</div>
+                        <h3>Favoritos</h3>
+                        <p>Marque clientes frequentes para acesso rápido</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agendamentos Section -->
+    <section class="agendamentos" id="agendamentos">
+        <div class="container">
+            <h2 class="section-title">Agendamentos</h2>
+            
+            <!-- Busca -->
+            <div class="search-container">
+                <input type="text" id="searchAgendamentos" class="search-input" placeholder="Buscar agendamentos..." aria-label="Buscar agendamentos">
+                <button class="search-btn" aria-label="Buscar">🔍</button>
+            </div>
+
+            <!-- Formulário de Agendamento -->
+            <div class="form-container">
+                <h3>Novo Agendamento</h3>
+                <form id="agendamentoForm" class="form" novalidate>
+                    <div class="form-group">
+                        <label for="clienteSelect">Cliente *</label>
+                        <select id="clienteSelect" name="cliente" required aria-required="true">
+                            <option value="">Selecione um cliente</option>
+                        </select>
+                        <span class="error-message" id="clienteError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="dataAgendamento">Data *</label>
+                        <input type="date" id="dataAgendamento" name="data" required aria-required="true">
+                        <span class="error-message" id="dataError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="horaAgendamento">Hora *</label>
+                        <input type="time" id="horaAgendamento" name="hora" required aria-required="true">
+                        <span class="error-message" id="horaError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="tipoServico">Tipo de Serviço *</label>
+                        <select id="tipoServico" name="tipoServico" required aria-required="true">
+                            <option value="">Selecione o tipo</option>
+                            <option value="manutencao">Manutenção Preventiva</option>
+                            <option value="reparo">Reparo Corretivo</option>
+                            <option value="instalacao">Instalação</option>
+                            <option value="vistoria">Vistoria Técnica</option>
+                            <option value="consultoria">Consultoria</option>
+                        </select>
+                        <span class="error-message" id="tipoServicoError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="descricaoAgendamento">Descrição</label>
+                        <textarea id="descricaoAgendamento" name="descricao" rows="4" placeholder="Descreva o serviço a ser realizado..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Agendar Visita</button>
+                </form>
+            </div>
+
+            <!-- Lista de Agendamentos -->
+            <div class="agendamentos-list" id="agendamentosList">
+                <h3>Agendamentos Registrados</h3>
+                <div id="agendamentosContainer" class="cards-container">
+                    <!-- Agendamentos serão inseridos aqui via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clientes Section -->
+    <section class="clientes" id="clientes">
+        <div class="container">
+            <h2 class="section-title">Cadastro de Clientes</h2>
+            
+            <!-- Busca de Clientes -->
+            <div class="search-container">
+                <input type="text" id="searchClientes" class="search-input" placeholder="Buscar clientes..." aria-label="Buscar clientes">
+                <button class="search-btn" aria-label="Buscar">🔍</button>
+            </div>
+
+            <!-- Formulário de Cliente -->
+            <div class="form-container">
+                <h3>Novo Cliente</h3>
+                <form id="clienteForm" class="form" novalidate>
+                    <div class="form-group">
+                        <label for="nomeCliente">Nome Completo *</label>
+                        <input type="text" id="nomeCliente" name="nome" required aria-required="true" minlength="3">
+                        <span class="error-message" id="nomeClienteError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="emailCliente">E-mail *</label>
+                        <input type="email" id="emailCliente" name="email" required aria-required="true">
+                        <span class="error-message" id="emailClienteError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefoneCliente">Telefone *</label>
+                        <input type="tel" id="telefoneCliente" name="telefone" required aria-required="true" pattern="[0-9]{10,11}">
+                        <span class="error-message" id="telefoneClienteError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="empresaCliente">Empresa</label>
+                        <input type="text" id="empresaCliente" name="empresa">
+                    </div>
+                    <div class="form-group">
+                        <label for="enderecoCliente">Endereço</label>
+                        <input type="text" id="enderecoCliente" name="endereco">
+                    </div>
+                    <div class="form-group">
+                        <label for="cidadeCliente">Cidade</label>
+                        <input type="text" id="cidadeCliente" name="cidade">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Cadastrar Cliente</button>
+                </form>
+            </div>
+
+            <!-- Lista de Clientes -->
+            <div class="clientes-list" id="clientesList">
+                <h3>Clientes Cadastrados</h3>
+                <div id="clientesContainer" class="cards-container">
+                    <!-- Clientes serão inseridos aqui via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços Section -->
+    <section class="servicos" id="servicos">
+        <div class="container">
+            <h2 class="section-title">Nossos Serviços</h2>
+            <div class="servicos-grid">
+                <div class="servico-card">
+                    <div class="servico-icon">🔧</div>
+                    <h3>Manutenção Preventiva</h3>
+                    <p>Manutenção regular para evitar problemas e garantir o funcionamento adequado dos equipamentos.</p>
+                </div>
+                <div class="servico-card">
+                    <div class="servico-icon">⚙️</div>
+                    <h3>Reparo Corretivo</h3>
+                    <p>Correção de falhas e problemas técnicos em equipamentos e sistemas.</p>
+                </div>
+                <div class="servico-card">
+                    <div class="servico-icon">📦</div>
+                    <h3>Instalação</h3>
+                    <p>Instalação profissional de equipamentos e sistemas técnicos.</p>
+                </div>
+                <div class="servico-card">
+                    <div class="servico-icon">🔍</div>
+                    <h3>Vistoria Técnica</h3>
+                    <p>Inspeção detalhada de equipamentos e instalações técnicas.</p>
+                </div>
+                <div class="servico-card">
+                    <div class="servico-icon">💡</div>
+                    <h3>Consultoria</h3>
+                    <p>Orientação técnica especializada para otimização de processos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria Section -->
+    <section class="galeria" id="galeria">
+        <div class="container">
+            <h2 class="section-title">Galeria de Trabalhos</h2>
+            <div class="galeria-grid" id="galeriaGrid">
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158" alt="Vistoria técnica em equipamento" loading="lazy">
+                    <div class="galeria-placeholder" style="display: none;">
+                        <span>Vistoria técnica em equipamento</span>
+                    </div>
+                    <div class="galeria-overlay">
+                        <p>Vistoria técnica em equipamento</p>
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13" alt="Reparo de equipamento técnico" loading="lazy">
+                    <div class="galeria-placeholder" style="display: none;">
+                        <span>Reparo de equipamento técnico</span>
+                    </div>
+                    <div class="galeria-overlay">
+                        <p>Reparo de equipamento técnico</p>
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475" alt="Técnico trabalhando em sistema elétrico" loading="lazy">
+                    <div class="galeria-placeholder" style="display: none;">
+                        <span>Técnico trabalhando em sistema elétrico</span>
+                    </div>
+                    <div class="galeria-overlay">
+                        <p>Técnico trabalhando em sistema elétrico</p>
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64" alt="Instalação de equipamento técnico" loading="lazy">
+                    <div class="galeria-placeholder" style="display: none;">
+                        <span>Instalação de equipamento técnico</span>
+                    </div>
+                    <div class="galeria-overlay">
+                        <p>Instalação de equipamento técnico</p>
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1581092160562-40aa926e5c68" alt="Manutenção industrial" loading="lazy">
+                    <div class="galeria-placeholder" style="display: none;">
+                        <span>Manutenção industrial</span>
+                    </div>
+                    <div class="galeria-overlay">
+                        <p>Manutenção Industrial</p>
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d" alt="Reparo Técnico" loading="lazy">
+                    <div class="galeria-placeholder" style="display: none;">
+                        <span>Reparo Técnico</span>
+                    </div>
+                    <div class="galeria-overlay">
+                        <p>Reparo Técnico</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Multimídia Section -->
+    <section class="multimidia" id="multimidia">
+        <div class="container">
+            <h2 class="section-title">Vídeos e Multimídia</h2>
+            <div class="multimidia-content">
+                <div class="video-container">
+                    <h3>Como Funciona o Sistema</h3>
+                    <div class="video-wrapper">
+                        <iframe 
+                            src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                            title="Demonstração do sistema de agendamento"
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                    <p>Assista ao vídeo para entender como utilizar nosso sistema de agendamento.</p>
+                </div>
+                <div class="audio-container">
+                    <h3>Áudio Informativo</h3>
+                    <audio controls aria-label="Áudio informativo sobre o sistema">
+                        <source src="#" type="audio/mpeg">
+                        Seu navegador não suporta o elemento de áudio.
+                    </audio>
+                    <p>Ouça informações importantes sobre nossos serviços.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato Section -->
+    <section class="contato" id="contato">
+        <div class="container">
+            <h2 class="section-title">Entre em Contato</h2>
+            <div class="contato-content">
+                <div class="contato-info">
+                    <h3>Informações de Contato</h3>
+                    <div class="info-item">
+                        <span class="info-icon">📧</span>
+                        <p>contato@visitastecnicas.com.br</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">📞</span>
+                        <p>(11) 9999-9999</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">📍</span>
+                        <p>Rua Exemplo, 123 - São Paulo, SP</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">🕒</span>
+                        <p>Segunda a Sexta: 8h às 18h</p>
+                    </div>
+                </div>
+                <div class="contato-form-container">
+                    <h3>Envie uma Mensagem</h3>
+                    <form id="contatoForm" class="form" novalidate>
+                        <div class="form-group">
+                            <label for="nomeContato">Nome *</label>
+                            <input type="text" id="nomeContato" name="nome" required aria-required="true" minlength="3">
+                            <span class="error-message" id="nomeContatoError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="emailContato">E-mail *</label>
+                            <input type="email" id="emailContato" name="email" required aria-required="true">
+                            <span class="error-message" id="emailContatoError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="assuntoContato">Assunto *</label>
+                            <input type="text" id="assuntoContato" name="assunto" required aria-required="true">
+                            <span class="error-message" id="assuntoContatoError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="mensagemContato">Mensagem *</label>
+                            <textarea id="mensagemContato" name="mensagem" rows="5" required aria-required="true" minlength="10"></textarea>
+                            <span class="error-message" id="mensagemContatoError"></span>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>VisitasTécnicas</h4>
+                    <p>Sistema de agendamento e gestão de visitas técnicas.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#agendamentos">Agendamentos</a></li>
+                        <li><a href="#clientes">Clientes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Serviços</h4>
+                    <ul>
+                        <li><a href="#servicos">Manutenção</a></li>
+                        <li><a href="#servicos">Reparo</a></li>
+                        <li><a href="#servicos">Instalação</a></li>
+                        <li><a href="#servicos">Consultoria</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p>contato@visitastecnicas.com.br</p>
+                    <p>(11) 9999-9999</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Assistencia Técnica Kandangos. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop" aria-label="Voltar ao topo">
+        ↑
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
